@@ -1,0 +1,28 @@
+{
+  "name": "typeinpic-audit",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interactive product audit + Type Match Workbench prototype for the TypeInPic Feb 2027 internship assessment.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "qa": "node e2e/qa.mjs",
+    "qa:upload": "node e2e/upload.mjs",
+    "shots": "node e2e/readme-shots.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "playwright-core": "^1.66.0",
+    "typescript": "~5.6.3",
+    "vite": "^5.4.11"
+  }
+}

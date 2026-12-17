@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+
+# QA artifacts (regenerate with `npm run qa`, `npm run qa:upload`, `npm run shots`)
+e2e/dl/
+e2e/*.out.json
+shots/*.png
+shots/*.pdf
+
+# README screenshots ARE tracked: shots/readme/*.png
+
+.DS_Store
+Thumbs.db
