@@ -10,7 +10,8 @@
     "preview": "vite preview --port 4173",
     "qa": "node e2e/qa.mjs",
     "qa:upload": "node e2e/upload.mjs",
-    "shots": "node e2e/readme-shots.mjs"
+    "shots": "node e2e/readme-shots.mjs",
+    "pdf": "node e2e/export-pdf.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

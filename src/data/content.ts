@@ -116,6 +116,8 @@ export type Competitor = {
   /** positioning plot: x = manual ↔ automated, y = consumer ↔ commerce/pro */
   x: number;
   y: number;
+  /** short label on the positioning plot when the full name would collide */
+  plotLabel?: string;
 };
 
 export const COMPETITORS: Competitor[] = [
@@ -132,8 +134,8 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Photoroom adds new layers on top of a photo. It does not reconstruct text that is already baked into the pixels — that is TypeInPic's entire job.",
     threat: 5,
-    x: 82,
-    y: 78,
+    x: 78,
+    y: 84,
   },
   {
     name: "Canva (Magic Studio)",
@@ -148,8 +150,8 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Canva can erase and can overlay. It cannot read the existing typography of a photo and continue it. A shop owner with a supplier photo still has to rebuild the whole thing.",
     threat: 5,
-    x: 55,
-    y: 25,
+    x: 54,
+    y: 40,
   },
   {
     name: "Adobe Express + Firefly",
@@ -164,8 +166,8 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Price and speed. A user with one poster does not want a Creative Cloud account, a font licence and a 40-second generation.",
     threat: 4,
-    x: 45,
-    y: 85,
+    x: 42,
+    y: 86,
   },
   {
     name: "Rewords.ai",
@@ -179,8 +181,8 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Direct competitor, so this is where TypeInPic has to win on output quality rather than features: Indic scripts, pricing in INR, and credit packs instead of a subscription.",
     threat: 4,
-    x: 88,
-    y: 50,
+    x: 66,
+    y: 56,
   },
   {
     name: "Pixelcut",
@@ -194,8 +196,8 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Pixelcut removes and replaces objects. Replacing the words on packaging is still manual work there.",
     threat: 3,
-    x: 80,
-    y: 72,
+    x: 68,
+    y: 68,
   },
   {
     name: "Picsart",
@@ -209,8 +211,8 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Precision. Picsart is built for expression; TypeInPic is built for fidelity. Different jobs.",
     threat: 3,
-    x: 60,
-    y: 15,
+    x: 42,
+    y: 20,
   },
   {
     name: "Photext",
@@ -221,8 +223,8 @@ export const COMPETITORS: Competitor[] = [
     better: ["Zero friction: no account, no credits, instant result"],
     edge: "Photext adds text where there was none. Replacing existing text — with matching type — is the harder, more valuable half.",
     threat: 2,
-    x: 70,
-    y: 20,
+    x: 76,
+    y: 30,
   },
   {
     name: "Remini / Cleanup.pictures",
@@ -236,8 +238,9 @@ export const COMPETITORS: Competitor[] = [
     ],
     edge: "Restoration and text rewriting are the same customer journey — scan, clean, re-typeset — but nobody sells them together.",
     threat: 3,
-    x: 90,
-    y: 45,
+    x: 86,
+    y: 42,
+    plotLabel: "Remini",
   },
 ];
 

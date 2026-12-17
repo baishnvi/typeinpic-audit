@@ -842,9 +842,9 @@ export function Workbench() {
                       Paint out the original text with the sampled background
                     </label>
 
-                    <hr className="divider" />
+                    <hr className="divider no-print" />
 
-                    <div className="field__label">
+                    <div className="field__label no-print">
                       <span>4 · export</span>
                       <span>png · original resolution</span>
                     </div>

@@ -3,8 +3,8 @@ import { COMPETITORS, JOBS_TO_BE_DONE, OPPORTUNITIES, WATCHLIST } from "../data/
 import { Reveal, SectionHead } from "./ui";
 
 const PLOT_POINTS = [
-  ...COMPETITORS.map((c) => ({ name: c.name, x: c.x, y: c.y, us: false })),
-  { name: "TypeInPic", x: 87, y: 50, us: true },
+  ...COMPETITORS.map((c) => ({ name: c.plotLabel ?? c.name, full: c.name, x: c.x, y: c.y, us: false })),
+  { name: "TypeInPic", full: "TypeInPic (this audit)", x: 87, y: 50, us: true },
 ];
 
 export function Market() {
@@ -55,10 +55,10 @@ export function Market() {
 
                 {PLOT_POINTS.map((p) => (
                   <div
-                    key={p.name}
+                    key={p.full}
                     className={`plot__pt ${p.us ? "is-us" : ""}`}
                     style={{ left: `${p.x}%`, top: `${100 - p.y}%` }}
-                    title={p.name}
+                    title={p.full}
                   >
                     <span className="plot__dot" />
                     <span className="plot__name">{p.name}</span>

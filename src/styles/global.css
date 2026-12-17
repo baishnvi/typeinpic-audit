@@ -1264,16 +1264,123 @@ input[type="color"] {
 
 /* ---------- print ---------- */
 
+@page {
+  size: A4;
+  margin: 12mm 10mm 14mm;
+}
+
 @media print {
-  .nav, .progressbar, .grain, .glow, .glyphfield, .toast, .no-print { display: none !important; }
-  body { background: #fff; color: #111; }
-  .card, .comp, .probe-group, .acc, .wb { break-inside: avoid; background: #fff !important; border-color: #ccc !important; }
-  .section { padding: 22px 0; break-inside: auto; }
-  .display { font-size: 42px; }
-  .h2 { font-size: 28px; }
-  .reveal { opacity: 1 !important; transform: none !important; }
-  .acc__body { grid-template-rows: 1fr !important; }
+  /* Paper theme: re-point the design tokens so the dark UI flips to an
+     ink-on-paper document, and every component that reads a variable follows. */
+  :root {
+    --bg: #ffffff;
+    --bg-elev: #f5f3ee;
+    --surface: #f7f5f0;
+    --surface-2: #efede7;
+    --line: #d9d5cc;
+    --line-strong: #bcb7ab;
+    --text: #18181b;
+    --muted: #3f3f47;
+    --muted-2: #63636d;
+    --accent: #4f5c09;
+    --accent-dim: #eef2cf;
+    --coral: #b8431c;
+    --ok: #1a7f4f;
+    --warn: #8a6008;
+    --bad: #b3261e;
+    --info: #2c4fa8;
+    --shadow: none;
+  }
+
+  html, body { background: #fff !important; color: var(--text); }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* interaction-only chrome never belongs on paper */
+  .nav, .progressbar, .grain, .glow, .glyphfield, .toast, .no-print,
+  .btn, .hero__actions, .marquee, .specimen, .samples, .selbox,
+  .wb__handle, .wb__label, .acc__icon,
+  input[type="range"], input[type="color"], input[type="checkbox"] { display: none !important; }
+
+  /* ---------- cover ---------- */
+  .hero { display: block !important; min-height: 0 !important; padding: 24mm 0 10mm !important; overflow: visible !important; }
+  .hero__grid { display: block !important; }
+  .hero__title { font-size: 54px !important; margin-bottom: 18px; }
+  .hero .lede { font-size: 15px; max-width: 60ch; }
+  .hero__meta { margin-top: 22px; padding-top: 14px; }
+  .stats { break-inside: avoid; margin-top: 10px; }
+  .stat { padding: 14px 16px; }
+  .stat__num { font-size: 34px; }
+
+  /* ---------- pages & type ---------- */
+  #method, #audit, #market, #opinion, #workbench, #plan, #decisions, #summary { break-before: page; }
+  .section { padding: 4px 0 0; border-top: 0; break-inside: auto; }
+  .section-head { margin-bottom: 18px; break-inside: avoid; break-after: avoid; }
+  .h2 { font-size: 30px; margin-bottom: 10px; }
+  .h3 { font-size: 21px; }
+  .lede { font-size: 13.5px; line-height: 1.5; }
+  .body { font-size: 12.5px; line-height: 1.55; }
+  .tiny { font-size: 10.5px; line-height: 1.45; }
+  .reveal, .enter { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
+
+  /* keep blocks whole where they fit on a page */
+  .card, .comp, .probe-group, .acc, .tbl-wrap, .callout, .todo, .note { break-inside: avoid; }
+  .card, .comp, .acc, .probe-group, .wb { background: #fff !important; border-color: var(--line) !important; box-shadow: none !important; }
+  .card { padding: 14px 16px; }
+  .card--pad-lg { padding: 18px 20px; }
+  .wb { break-inside: auto; }
+
+  /* ---------- pills, badges, meters ---------- */
+  .chip { background: #f6f4ee !important; border-color: #cfcbc0 !important; color: #44444c !important; }
+  .chip--accent { background: var(--accent-dim) !important; border-color: #b4bf58 !important; color: #3b4507 !important; }
+  .chip--coral { background: #fbe7df !important; border-color: #d9a18c !important; color: #8a3215 !important; }
+  .sev--s0 { color: #8f1d18 !important; background: #fbe3e1 !important; border-color: #d99a95 !important; }
+  .sev--s1 { color: #8a3208 !important; background: #fde9dc !important; border-color: #e0a883 !important; }
+  .sev--s2 { color: #745206 !important; background: #fbf1d3 !important; border-color: #d8c078 !important; }
+  .sev--s3 { color: #2c448c !important; background: #e6ecfb !important; border-color: #a9b8e0 !important; }
+  .meter { background: #e7e3da !important; }
+
+  /* ---------- probes, tables, forms ---------- */
   .probe-group .probe { display: grid !important; }
-  .wb__panel { max-height: none !important; min-height: 0 !important; overflow: visible !important; }
+  .probe-group__head { background: #f5f3ee !important; }
+  .probe-group__head svg { display: none !important; }
+  .probe, table.tbl td { border-bottom-color: #e6e2d9 !important; }
+  .seg { background: #fff !important; border-color: #c9c5bb !important; }
+  .seg button { color: #8a8a92 !important; }
+  .seg button.is-on[data-v="pass"] { background: #dff3e6 !important; color: #145c38 !important; font-weight: 700; }
+  .seg button.is-on[data-v="fail"] { background: #fbe0d8 !important; color: #8c2b10 !important; font-weight: 700; }
+  .seg button.is-on[data-v="blocked"] { background: #f8ecc9 !important; color: #7a5600 !important; font-weight: 700; }
+  table.tbl th { position: static; background: #f5f3ee !important; }
+  .tbl-wrap { background: #fff !important; }
+  .input, select.input { background: #fff !important; border-color: #cfcbc0 !important; color: #18181b !important; }
+  .todo { border-color: #d9b45a !important; background: #fbf4df !important; }
+  .todo__k { color: #8a5f00 !important; }
+  .todo__v { color: #5d4a12 !important; }
+
+  /* ---------- market ---------- */
+  .comp__top { border-bottom-color: var(--line) !important; }
+  .comp__logo { background: #f1efe9 !important; border-color: var(--line-strong) !important; }
+  .threat i { background: #e3dfd6 !important; }
+  .threat i.on { background: var(--coral) !important; }
+  .plot__name { background: rgba(255, 255, 255, 0.9) !important; color: #3a3a42 !important; }
+  .plot__pt.is-us .plot__name { color: var(--accent) !important; font-weight: 600; }
+  .plot__pt.is-us .plot__dot { box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--accent) !important; }
+
+  /* ---------- decisions & plan ---------- */
+  .acc__body { grid-template-rows: 1fr !important; }
+  .tl__dot { background: #fff !important; }
+
+  /* ---------- workbench ---------- */
+  .wb__bar { background: #f5f3ee !important; border-bottom-color: var(--line) !important; }
+  .wb__body { display: block !important; }
+  .wb__stage { background: #faf9f6 !important; border-right: 0 !important; border-bottom: 1px solid var(--line) !important; padding: 12px; }
+  .wb__panel { max-height: none !important; min-height: 0 !important; overflow: visible !important; padding: 12px; }
+  /* paper has no slider: print the edited result whole, not cut at the wipe line */
+  .wb__split .after { clip-path: none !important; }
+  .readout div { background: #faf9f6 !important; }
+  .rankrow { background: #faf9f6 !important; }
+  .rankrow.is-on { background: var(--accent-dim) !important; border-color: #b4bf58 !important; }
+  .scorebar { background: #e7e3da !important; }
+  .field:has(input[type="range"]), .field:has(input[type="color"]), .field:has(.seg), .wb__panel > label { display: none !important; }
+
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9px; color: #666; }
 }

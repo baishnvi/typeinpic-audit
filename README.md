@@ -88,7 +88,10 @@ npm install
 npm run dev        # http://localhost:5173
 npm run build      # type-checks (tsc -b) and builds into dist/
 npm run preview    # serves dist/ at http://localhost:4173
+npm run pdf        # print-ready PDF -> TypeInPic-Audit-Assessment.pdf (needs `npm run dev` running)
 ```
+
+You can also click the **PDF** button on the page itself and choose "Save as PDF". `npm run pdf` does the same thing headlessly and reads whatever you filled in the page from that browser profile's `localStorage`, so run it after filling your findings and credit ledger.
 
 `dist/` is fully static with relative asset paths (`base: "./"`), so it works from any host or sub-folder: Netlify Drop, Vercel, GitHub Pages, Cloudflare Pages, or `npm run preview` locally.
 Serve it over HTTP — opening `dist/index.html` directly via `file://` will not work because browsers block module scripts there.
@@ -122,12 +125,12 @@ The assignment forbids AI-written answers/bug reports/competitive analysis, and 
    - Hero lede (`src/components/Hero.tsx`): *"46 probes written before I opened the app"*, *"Seven credits spent on purpose"*; stat strip: 46 probes · 8 competitors · 16 fonts · 7 credits "every one accounted for".
    - `ENV` in `src/components/Method.tsx` (lines 6–15): product URL, "2 complimentary + 5 from the ₹30 pack (INTERNFEB27)", Chrome 131 / Windows 11, iOS Safari + Android Chrome 390×844, Fast 3G + 4× CPU throttle, "18–24 December 2026". Replace with your real devices, browser, dates and coupon/credit details.
 
-5. **Task 2 — competitor facts** — `COMPETITORS` (lines ~121–244) and `WATCHLIST` (~244) in `src/data/content.ts`.
+5. **Task 2 — competitor facts** — `COMPETITORS` (lines ~123–246) and `WATCHLIST` (~247) in `src/data/content.ts`.
    - Prices/models/claims are directional as of **December 2026** and were not scraped from live pricing pages for this build. Verify each on the vendor's site before quoting a number, and add/remove products based on what you actually find.
    - The line *"Method: vendor pricing pages, product documentation and hands-on checks in December 2026"* in `src/components/Market.tsx` (~line 257) must describe what **you** did — edit or delete it.
 
 6. **Tasks 3, 5, 6 — voice and judgement** — `src/data/content.ts`
-   - `SCORECARD` (~line 294), `OPINION` (~302), `PLAN` (~337), `SUPPORT` (~370), `DECISIONS` (~389), `IMPACT` (~431).
+   - `SCORECARD` (~line 297), `OPINION` (~305), `PLAN` (~340), `SUPPORT` (~373), `DECISIONS` (~392), `IMPACT` (~434).
    - These are structured drafts: they show the depth and format expected (one-way vs two-way doors, kill criteria, measurable targets). Rewrite them in your own words, with your own numbers and calls. If you cannot defend a claim in a live walkthrough, change it or cut it.
    - The same goes for the audit probe questions (`PROBES`, ~line 45) if you want to add your own.
 
@@ -207,7 +210,8 @@ src/
 e2e/
   qa.mjs                   full functional QA flow
   upload.mjs               upload + drag flow
-  readme-shots.mjs         regenerates shots/readme/ for this README
+  readme-shots.mjs         regenerates shots/readme/ for this README (`npm run shots`)
+  export-pdf.mjs           headless PDF export (`npm run pdf`)
 shots/readme/              screenshots embedded above (tracked in git)
 shots/                     raw QA captures (git-ignored)
 dist/                      production build (npm run build) — git-ignored; deploy via npm run build on Vercel/Netlify/Pages

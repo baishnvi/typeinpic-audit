@@ -68,8 +68,12 @@ try {
   await page.waitForTimeout(1700);
   await page.screenshot({ path: `${OUT}/03b-probes.png` });
 
-  // 04 - market (heading + positioning map)
-  await scrollTo("#market", 0);
+  // 04 - market: positioning map + three conclusions (scroll the cards into view)
+  await page.evaluate(() => {
+    const el = document.querySelector("#market .grid");
+    if (el) window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 92);
+  });
+  await page.waitForTimeout(1700);
   await page.screenshot({ path: `${OUT}/04-market.png` });
 
   // 04b - competitor cards
